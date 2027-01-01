@@ -1,0 +1,72 @@
+version: v0.4
+
+project:
+  name: "Erdős 125 · Positive upper density"
+  description: >-
+    Let A and B consist of the nonnegative integers whose digits are all
+    0 or 1 in bases 3 and 4, respectively. We prove that A + B has positive
+    upper natural density. For some fixed c > 0 and arbitrarily large N,
+    at least cN distinct integers below N belong to A + B.
+  authors: ["Ali Al-Keldi"]
+  responsible_maintainers: ["Ali Al-Keldi"]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11B13", "11A63"]
+
+sources:
+  - title: "Erdős 125 · Positive upper density"
+    authors: ["Ali Al-Keldi"]
+    type: original-proof
+    relationship: other
+    note: "The proof combines Fourier analysis, collision bounds, and entropy estimates."
+  - title: "Complete sequences of sets of integer powers"
+    authors: ["S. A. Burr", "P. Erdős", "R. L. Graham", "W. Wen-Ching Li"]
+    id: "doi:10.4064/aa-77-2-133-138"
+    location: "Acta Arithmetica 77 (1996), pp. 133 and 137"
+    type: paper
+    relationship: background
+    note: >-
+      The authors ask about positive upper density for powers starting at a
+      fixed exponent s ≥ 1. Here the powers start at zero. The two conventions
+      are equivalent for this question. The restricted sumset lies inside ours,
+      and at most 4^s nonnegative translates of it cover ours.
+  - title: "Advancing Mathematics Research with AI-Driven Formal Proof Search"
+    authors: ["George Tsoukalas", "Anton Kovsharov", "Sergey Shirobokov",
+      "Anja Surina", "Moritz Firsching", "Gergely Bérczi", "Francisco J. R. Ruiz",
+      "Arun Suggala", "Adam Zsolt Wagner", "Eric Wieser", "Lei Yu", "Aja Huang",
+      "Miklós Z. Horváth", "Andrew Ferraiuolo", "Henryk Michalewski", "Edward Lockhart",
+      "Codrut Grosu", "Thomas Hubert", "Matej Balog", "Pushmeet Kohli", "Swarat Chaudhuri"]
+    id: "arXiv:2605.22763v2"
+    location: "Appendix B.4, Erdős #125 (2026), pp. 34–35"
+    type: paper
+    relationship: background
+    note: >-
+      The authors prove zero lower natural density and leave the upper density
+      open. Together with the positive upper density proved here, their result
+      implies that the sumset has no natural density.
+  - title: "An explicit lower bound for a homogeneous rational linear form in the logarithms of algebraic numbers. II"
+    authors: ["E. M. Matveev"]
+    id: "doi:10.1070/IM2000v064n06ABEH000314"
+    location: "Izvestiya: Mathematics 64 (2000), pp. 1217–1269"
+    type: paper
+    relationship: background
+    note: >-
+      We use Matveev's theorem to bound the distance between 4^p / 3^q and
+      a distinct rational number in terms of the exponents, numerator, and
+      denominator. The Lean formalization is by Javier Cobos del Álamo and
+      contributors.
+
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models: ["gpt-6.3-astra"]
+      tool_setup: >-
+        Ali Al-Keldi developed the mathematical argument with Codex assistance.
+        Codex wrote the Lean proofs, ran the checks, and prepared the documentation.
+
+review:
+  status: agent-reviewed
+  notes: "Codex agents reviewed the proof structure and dependencies. No independent human review."
